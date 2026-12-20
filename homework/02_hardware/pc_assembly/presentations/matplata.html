@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Материнская плата · Сборка ПК</title>
+<style>
+:root{--ink:#172e31;--dim:#4d6265;--paper:#f5f4ed;--line:#c9d1c9;--green:#006556;--mint:#c9f3dc;--amber:#ffb844;--mono:Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.53 "Segoe UI",Arial,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+main,.wrap{width:min(1190px,93%);margin:auto}
+header{background:#102b2e;color:white}
+header .wrap,nav,.logo,.meta,.line,.between,.nudge{display:flex;align-items:center}
+header .wrap{min-height:68px;justify-content:space-between;gap:12px}
+.logo{gap:12px;font-weight:700;letter-spacing:-.3px;white-space:nowrap}
+.logo svg{color:#8adfc1;width:36px;height:36px}
+nav{gap:clamp(12px,2.4vw,36px);font-size:.92rem}
+nav a,.back{color:inherit;text-decoration:none}
+nav a{padding:10px 0;color:#dbece8;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{color:white;border-color:var(--amber)}
+.meta{gap:13px;font:700 12px var(--mono);letter-spacing:1.55px;color:var(--green);text-transform:uppercase}
+.meta::before{content:"";width:20px;height:3px;background:currentColor}
+.intro{display:grid;grid-template-columns:1.5fr 1fr;align-items:end;gap:32px;padding:38px 0 25px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.08;letter-spacing:-.04em}
+h1{font-size:clamp(40px,4.6vw,65px);margin-top:11px}
+h2{font-size:clamp(29px,3vw,42px)}
+h3{font-size:clamp(21px,2.3vw,29px)}
+.intro p,.head p,.caption,small{color:var(--dim)}
+.intro p{max-width:430px;justify-self:end}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:none;background:none;padding:0}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #d87c04;outline-offset:3px}
+a{color:var(--green);text-underline-offset:.2em}
+section{margin-bottom:55px}
+.map{display:grid;grid-template-columns:1.04fr 1fr;border:1px solid var(--line);border-radius:23px;background:#fff;overflow:hidden}
+.plate{display:flex;flex-direction:column;justify-content:center;position:relative;align-items:center;background-image:radial-gradient(#58727860 1px,transparent 1px),radial-gradient(ellipse at 50% 42%,#23484a,#102a2e 75%);background-size:18px 18px,100% 100%;color:#e0ede7;padding:15px 20px;min-width:0}
+.plate figcaption,.stamp{font:12px/1.3 var(--mono);letter-spacing:.55px}
+.plate figcaption{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;color:#cde2dc}
+.stamp{color:#a1dbcb}
+figure{margin:0}
+#board{display:block;aspect-ratio:518/626;width:min(100%,476px);flex-shrink:0;filter:drop-shadow(4px 10px 13px #0013189c);margin:2px 0 4px;overflow:visible}
+#board .part{cursor:pointer;outline:none}
+.part .area{fill:transparent;stroke:transparent;stroke-width:2.5}
+.part:hover .area,.part:focus-visible .area{fill:#ffffff17;stroke:#e4fffa}
+.part[aria-pressed=true] .area{fill:#ffb84418;stroke:var(--amber)}
+.part .marker{fill:#acf3dd;stroke:#041e22;stroke-width:2.8}
+.part[aria-pressed=true] .marker{fill:var(--amber);stroke:#432c06}
+.part:focus-visible .marker{stroke:white;stroke-width:5}
+.part text{pointer-events:none}
+.help{display:flex;align-items:center;gap:7px;line-height:1.35;font-size:13px}
+.dot{width:10px;height:10px;background:var(--amber);display:inline-block;border-radius:50%;flex:none}
+.inspect{display:flex;flex-direction:column;padding:clamp(20px,2.6vw,36px);min-width:0;gap:17px}
+.between{justify-content:space-between;gap:15px}
+.nudge{gap:8px}
+.nudge button{display:grid;place-items:center;border:1px solid #bac9c4;border-radius:50%;font-size:22px;width:40px;height:40px;line-height:1}
+.nudge button:hover,.toc button:hover,.answer:hover:not(:disabled),.choice:hover{background:#eef6f1}
+.eyebrow{font:700 .8rem/1.35 var(--mono);color:var(--green);letter-spacing:.7px;text-transform:uppercase}
+.inspect h2{font-size:clamp(26px,2.4vw,36px);margin-bottom:9px}
+.inspect p{color:#31484a}
+#consider{border-left:3px solid var(--amber);border-radius:0 10px 10px 0;padding:13px 15px;background:#fff5e0;font-size:.95rem;color:#473b24}
+#consider b{display:block;font-size:.76rem;letter-spacing:.7px;color:#77510b;text-transform:uppercase;margin-bottom:4px}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.toc button{display:flex;align-items:center;gap:8px;text-align:left;padding:7px 8px;font-size:.89rem;line-height:1.2;font-weight:600;min-height:33px;border-radius:7px}
+.toc span{font:13px var(--mono);color:#53716c}
+.toc button[aria-pressed=true]{background:var(--mint);color:#155449}
+.toc button[aria-pressed=true] span{font-weight:bold;color:#155449}
+#go{display:none}
+.caption{margin-top:11px;font-size:.86rem}
+.head{display:grid;grid-template-columns:1fr .8fr;gap:10px 35px;align-items:end;margin-bottom:24px;padding-top:19px;border-top:1px solid #adbbb5}
+.head .meta{grid-column:1/-1}
+.head p{max-width:490px}
+.flow{counter-reset:step;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.flow article{border:1px solid var(--line);background:#fff;border-radius:16px;padding:21px}
+.flow h3{letter-spacing:-.02em;font-size:20px;margin-bottom:12px}
+.flow article::before{display:block;counter-increment:step;content:counter(step,decimal-leading-zero) " / 06";color:var(--green);font:700 13px var(--mono);margin-bottom:17px}
+.flow p,.col p,details p,.table-note,.small{font-size:.95rem;color:#344d51}
+.cols,.panel{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.col,.panel{padding:clamp(19px,2.35vw,32px);border:1px solid var(--line);background:white;border-radius:17px;min-width:0}
+.col h3,.panel h3{margin:0 0 14px}
+.col p+p,details p+p,.panel p+p{margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:14px 0 16px}
+th,td{text-align:left;padding:10px 7px;border-bottom:1px solid #d7dfdc;vertical-align:top}
+th{font-size:.79rem;letter-spacing:.2px;background:#edf3f0;color:#2e514d}
+.control label{display:block;font-weight:600;font-size:.89rem;margin-bottom:5px}
+select{max-width:100%;background:#f9fbfa;border:1px solid #aebfb7;border-radius:9px;padding:10px 12px;width:100%;min-height:45px}
+.control{margin:13px 0}
+.result{padding:18px;border-radius:12px;background:#e6f4eb;margin-top:18px}
+.result strong{font:700 1.15rem/1.4 var(--mono);display:block;color:#105343;margin-bottom:7px}
+.result.alert{background:#fff1d2}
+.result.alert strong{color:#7d4e00}
+.col .muted,.muted{color:#526363;font-size:.87rem}
+.big{font:700 clamp(26px,3vw,38px)/1 var(--mono);color:var(--green);letter-spacing:-1px;display:block;margin:20px 0 10px}
+.bar{overflow:hidden;background:#d6e0da;height:12px;border-radius:8px;margin:12px 0}
+.bar i{display:block;width:0;height:100%;background:var(--green);transition:width .25s}
+.bar i.over{background:#cc7500}
+.toggle{border-bottom:1px solid #d7dfdc;display:flex;align-items:center;gap:9px;padding:11px 0;cursor:pointer}
+.toggle small{margin-left:auto;white-space:nowrap;font-family:var(--mono)}
+.toggle input{width:20px;height:20px;accent-color:var(--green);flex:none;margin:0}
+.spread{margin-top:16px}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.choice{padding:10px 16px;border:1px solid #cedad1;border-radius:9px;font-weight:600}
+.choice[aria-pressed=true]{background:#143c3b;color:white;border-color:#143c3b}
+details{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;cursor:pointer;padding:15px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:22px var(--mono);color:var(--green)}
+details[open] summary::after{content:"−"}
+details p{padding:0 24px 15px 0}
+.panel{grid-template-columns:.75fr 1fr;gap:24px;background:#123537;color:white}
+.panel .eyebrow{color:#a2e7d2}
+.panel h3{margin-top:18px;line-height:1.2}
+.panel button{background:#f7faf6;color:#123537;border-radius:10px;padding:13px 16px;text-align:left;line-height:1.35;display:block;width:100%;border:2px solid transparent}
+.panel button+button{margin-top:9px}
+.panel button.correct{border-color:#47cf99;background:#c5f8dd}
+.panel button.wrong{border-color:#ffb844;background:#ffedc9}
+.panel button:disabled{cursor:default}
+#feedback{margin-top:14px;color:#d9ede8}
+#next{background:#ffc569;color:#372707;font-weight:700;margin-top:15px;text-align:center}
+[hidden]{display:none!important}
+#score{font:14px var(--mono);color:#aae1d0}
+footer{padding:23px 0 30px;border-top:1px solid var(--line);font-size:14px}
+.refs{display:flex;gap:8px 18px;flex-wrap:wrap}
+.back{font-weight:600;white-space:nowrap}
+@media(min-width:1450px){.plate{padding:20px 26px}}
+@media(max-width:980px){
+  .intro{grid-template-columns:1fr;gap:10px;padding:28px 0 20px}.intro p{max-width:initial;justify-self:start}
+  header .wrap{flex-wrap:wrap;gap:2px 18px;padding:10px 0}
+  .map{grid-template-columns:1fr 1fr}.inspect{padding:19px;gap:13px}.plate{padding:16px}
+  .toc{gap:4px}.toc button{font-size:13px;padding:6px;gap:6px}.toc span{font-size:12px}
+  .flow{grid-template-columns:1fr 1fr}
+  .head{grid-template-columns:1fr;gap:9px}.head p{max-width:100%}
+}
+@media(max-width:760px){
+  .map,.cols,.panel{grid-template-columns:1fr}.plate{padding:13px 17px}.inspect{gap:12px;padding:19px}
+  #go{display:block}.toc{display:none}#board{width:min(94%,400px)}
+  h1{font-size:clamp(33px,8vw,42px)}.intro p{font-size:15px}header .wrap{display:block}
+  nav{justify-content:space-between;gap:6px;font-size:.87rem;flex-wrap:wrap}nav a{padding:8px 0 3px}
+  .logo svg{width:30px;height:30px}.logo{font-size:.96rem}
+  .plate figcaption{font-size:11px}.help{font-size:12px}
+  section{margin-bottom:40px}.flow article{padding:17px}.panel{gap:14px}
+  .col p,.flow p,details p{font-size:.94rem}.between{flex-wrap:wrap}
+  .choice{padding:10px 12px}.caption{font-size:13px}
+}
+@media(max-width:520px){.flow{grid-template-columns:1fr}.flow article::before{margin-bottom:9px}.plate{padding:12px}.cols,.flow{gap:10px}.col{padding:17px}.panel{padding:20px}.toggle{font-size:14px}th,td{font-size:.83rem;padding:8px 4px}.inspect{padding:15px}.intro{padding-top:22px}.inspect .eyebrow{letter-spacing:.1px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header id="top">
+<div class="wrap">
+<div class="logo"><svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="6" width="24" height="24" rx="4"/><path d="M12 2v4m6-4v4m6-4v4M12 30v4m6-4v4m6-4v4M2 12h4m-4 6h4m-4 6h4m24-12h4m-4 6h4m-4 6h4"/><path d="M12 12h12v12H12z" fill="currentColor"/></svg>Архитектура ПК</div>
+<nav aria-label="Разделы пособия"><a href="#map">Плата</a><a href="#start">Запуск</a><a href="#pcie">PCIe</a><a href="#setup">Сборка</a><a href="#fault">Диагностика</a><a href="#quiz">Тест</a></nav>
+</div>
+</header>
+<main>
+<section id="map">
+<div class="intro">
+<div><div class="meta">Сборка ПК / Практикум</div><h1>Материнская плата</h1></div>
+<p>Выберите узел на схеме, чтобы узнать его назначение. Затем проверьте, где подключить второй SSD и звуковую карту.</p>
+</div>
+<div class="map">
+<figure class="plate">
+<figcaption><span>ВИД СВЕРХУ</span><span class="stamp">ATX · 305 × 244 мм</span></figcaption>
+<svg id="board" viewBox="-16 -8 518 626" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Схема материнской платы с интерактивными узлами">
+<defs>
+<linearGradient id="metal" x1="0" x2="0.8" y1="0" y2="1"><stop stop-color="#f3f5ec"/><stop offset=".25" stop-color="#abbec1"/><stop offset=".6" stop-color="#e9eded"/><stop offset="1" stop-color="#7c969f"/></linearGradient>
+<linearGradient id="chip" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#485a65"/><stop offset=".5" stop-color="#263840"/><stop offset=".51" stop-color="#1b2c33"/><stop offset="1" stop-color="#34454c"/></linearGradient>
+<linearGradient id="pcb" x1="0" x2=".8" y1="0" y2="1"><stop stop-color="#1b383b"/><stop offset="1" stop-color="#0b1c21"/></linearGradient>
+<pattern id="trace" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M0 10h13l6 6h16l8-8h14l7 7M0 15h11l6 6h20l8-8h9l10 10M13 64V41l8-8h43M19 64V44l6-6h39M40 64V48h16l8-8" stroke="#719a90" stroke-opacity=".22" fill="none"/><circle cx="40" cy="48" r="1.5" fill="#846947"/></pattern>
+<pattern id="fins" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0v6" stroke="#78909a" stroke-width="2"/></pattern>
+<pattern id="pins" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#f3ce7b"/></pattern>
+<pattern id="gold" width="3" height="6" patternUnits="userSpaceOnUse"><path d="M0 0v6" stroke="#ddbe7d" stroke-width="2"/></pattern>
+</defs>
+<rect width="488" height="610" rx="7" fill="url(#pcb)" stroke="#66827f" stroke-width="2"/>
+<rect width="488" height="610" rx="7" fill="url(#trace)"/>
+<g id="details"></g>
+<g id="components"></g>
+<g id="hotspots"></g>
+</svg>
+<div class="help"><span class="dot"></span>Выбранный узел подсвечен янтарным цветом</div>
+</figure>
+<div class="inspect">
+<div class="between"><div id="partIndex" class="eyebrow"></div><div class="nudge"><button id="prev" aria-label="Предыдущий узел">←</button><button id="forward" aria-label="Следующий узел">→</button></div></div>
+<select id="go" aria-label="Перейти к узлу платы"></select>
+<div aria-live="polite" aria-atomic="true"><h2 id="partTitle"></h2><p id="partText"></p></div>
+<div id="consider"></div>
+<div class="toc" id="toc" role="group" aria-label="Все узлы платы"></div>
+</div>
+</div>
+<p class="caption">Учебная схема набора A с чипсетом Intel B760. Расположение узлов и распределение линий условны. Для монтажа нужна схема конкретной модели и ревизии платы.</p>
+</section>
+<noscript>Для выбора узлов и самопроверки откройте файл в браузере с включённым JavaScript.</noscript>
+<section id="start">
+<div class="head"><div class="meta">01 / Запуск</div><h2>От кнопки до загрузчика</h2><p>Проследите, когда появляется питание, начинается проверка оборудования и становится доступен системный диск.</p></div>
+<div class="flow">
+<article><h3>Команда на включение</h3><p>При подключённом блоке питания дежурная линия +5VSB уже питает часть логики платы. Кнопка замыкает контакты PWR_SW. Плата переводит сигнал PS_ON# в низкий уровень, и блок включает основные линии.</p></article>
+<article><h3>Готовность питания</h3><p>Блок питания сообщает о стабильности выходов сигналом PWR_OK. Преобразователи VRM формируют напряжения процессора. Для снятия сброса должны выполняться и другие условия, включая готовность локального питания.</p></article>
+<article><h3>Начало работы UEFI</h3><p>После сброса процессор x86 начинает с адреса 0xFFFFFFF0. Платформа отображает туда начальный код прошивки из SPI Flash. В ходе самотестирования POST прошивка проверяет и настраивает узлы.</p></article>
+<article><h3>Подготовка памяти</h3><p>UEFI читает данные SPD модулей. Контроллер памяти подбирает задержки сигналов для надёжной передачи. После смены модулей или профиля первый запуск может занять больше времени.</p></article>
+<article><h3>Поиск устройств</h3><p>Прошивка обнаруживает видеокарту, накопители и периферию. Устройства PCIe согласуют поколение и ширину соединения. NVMe передаёт команды накопителю по PCIe, а SATA использует отдельный интерфейс.</p></article>
+<article><h3>Переход к системе</h3><p>Менеджер загрузки UEFI выбирает запись по порядку Boot Order. При включённом Secure Boot проверяется доверие к загружаемому коду. Выбранный загрузчик запускает операционную систему.</p></article>
+</div>
+</section>
+<section id="pcie">
+<div class="head"><div class="meta">02 / Обмен данными</div><h2>Сколько линий доступно?</h2><p>Длина слота определяет, поместится ли карта. Электрическая разводка и возможности обоих устройств ограничивают скорость соединения.</p></div>
+<div class="cols">
+<article class="col">
+<h3>Карта и слот PCIe</h3>
+<p>Выберите карту расширения и место установки на учебной плате.</p>
+<div class="control"><label for="card">Устройство</label><select id="card"><option>Видеокарта · Gen4 ×16</option><option>Звуковая карта · Gen3 ×1</option><option>Адаптер NVMe · Gen4 ×4</option></select></div>
+<div class="control"><label for="slot">Слот</label><select id="slot"><option>Верхний ×16 · Gen5 ×16 от CPU</option><option>Нижний ×16 · Gen4 ×4 от B760</option><option>Короткий ×1 · Gen3 ×1 от B760</option></select></div>
+<div class="result" id="linkResult" aria-live="polite"></div>
+<p class="muted spread">Расчёт для закрытых слотов и карт с поддержкой меньшей ширины. Для Gen3, Gen4 и Gen5 одна линия передаёт около 0,98, 1,97 и 3,94 ГБ/с в каждом направлении после кодирования 128b/130b. Пакеты и служебный обмен дополнительно снижают полезную скорость.</p>
+</article>
+<article class="col">
+<h3>Общий канал DMI</h3>
+<p>На этой плате B760 передаёт данные процессору по DMI 4.0 ×4. Включайте одновременные потоки чтения в память и следите за суммой.</p>
+<div id="loads">
+<label class="toggle"><input type="checkbox" checked value="0">M.2 №1 от CPU<small>7,00 ГБ/с</small></label>
+<label class="toggle"><input type="checkbox" checked value="7">M.2 №2 от B760<small>7,00 ГБ/с</small></label>
+<label class="toggle"><input type="checkbox" value=".30">Сеть 2,5 Гбит/с<small>0,30 ГБ/с</small></label>
+<label class="toggle"><input type="checkbox" checked value="1.1">USB 10 Гбит/с<small>1,10 ГБ/с</small></label>
+</div>
+<output class="big" id="loadTotal"></output>
+<div class="bar" aria-hidden="true"><i id="loadBar"></i></div>
+<p id="loadNote" aria-live="polite"></p>
+<p class="muted spread">Оценка предела в одном направлении составляет 7,88 ГБ/с до накладных расходов пакетов. Скорости потоков условны. Первый SSD соединён с процессором напрямую.</p>
+</article>
+</div>
+</section>
+<section id="setup">
+<div class="head"><div class="meta">03 / Совместимость</div><h2>Как выбрать комплект</h2><p>В задании от 28 октября нужен компьютер с запасом места для второго NVMe и отдельной звуковой карты. Корпус Mid-Tower поддерживает три формата.</p></div>
+<div class="cols">
+<article class="col"><h3>Габариты и крепления</h3>
+<table><thead><tr><th>Формат</th><th>Габариты, мм</th><th>Позиции карт</th></tr></thead><tbody>
+<tr><td>Mini-ITX</td><td>170 × 170</td><td>1</td></tr>
+<tr><td>microATX</td><td>до 244 × 244</td><td>до 4</td></tr>
+<tr><td>ATX</td><td>305 × 244</td><td>до 7</td></tr>
+</tbody></table>
+<p>Количество позиций показывает, сколько мест предусмотрено по высоте. Толстая видеокарта иногда перекрывает сразу несколько соседних слотов. Для широких плат с обозначением E-ATX сравнивают точные размеры с допусками корпуса.</p>
+<p>Проверьте стойки под крепёжные отверстия, высоту кулера, длину видеокарты и доступ к боковым разъёмам SATA. Лишняя металлическая стойка под платой может вызвать замыкание.</p>
+</article>
+<article class="col"><h3>Чипсет и процессор</h3>
+<table><thead><tr><th>Платформа</th><th>Примеры чипсетов</th><th>Память</th></tr></thead>
+<tbody><tr><td>Intel LGA1700</td><td>H610, B760, Z790</td><td>DDR4 или DDR5 по модели</td></tr><tr><td>AMD AM5</td><td>A620, B650, X670</td><td>DDR5</td></tr></tbody></table>
+<p>Для Intel B760 доступна настройка разгона памяти. Для разгона множителем процессора серии K на этой платформе обычно выбирают Z790. У AMD B650 и X670 предусмотрен разгон совместимых процессоров, у A620 эта функция ограничена.</p>
+<p>Сверьте точную модель процессора со списком поддержки платы и минимальной версией UEFI. Даже при совпадении сокета старой прошивке может потребоваться обновление.</p>
+</article>
+</div>
+<article class="col spread">
+<h3>Какой из трёх наборов подойдёт?</h3>
+<p>Переключайтесь между конфигурациями из задания. Предполагается установка двух штатных SSD M.2 и звуковой карты PCIe ×1 без разветвителей.</p>
+<div class="choices" id="kits" role="group" aria-label="Наборы из задания"><button class="choice" aria-pressed="true">A · B760</button><button class="choice" aria-pressed="false">B · B650</button><button class="choice" aria-pressed="false">C · H610</button></div>
+<div id="kitResult" class="result" aria-live="polite"></div>
+<p class="muted spread">Мощность в расчёте складывается из заданных оценок для CPU и GPU и условного резерва 50 Вт на прочие компоненты. Это предварительная проверка. Учитывайте рекомендации производителя GPU, пиковые нагрузки, возможности линии +12 В и комплект кабелей конкретного БП.</p>
+</article>
+</section>
+<section id="fault">
+<div class="head"><div class="meta">04 / Настройки и диагностика</div><h2>Если ПК работает не так</h2><p>Перед перестановкой компонентов выключите ПК, отключите питание от сети и следуйте руководству платы. Блок питания вскрывать не нужно.</p></div>
+<div class="cols">
+<article class="col"><h3>Питание и прошивка</h3>
+<details open><summary>Вентиляторы крутятся, изображения нет</summary><p>Вращение вентилятора показывает лишь наличие части питания. Если сигнал PWR_OK отсутствует, нормальный запуск процессора может не начаться. Проверьте подключение ATX и EPS, индикацию CPU, DRAM, VGA и BOOT по инструкции. Убедитесь, что монитор подключён к активному видеовыходу.</p></details>
+<details><summary>Не хватает разъёма EPS или кабеля GPU</summary><p>При схеме EPS 8 + 4 контакта обязательность дополнительного питания определяет руководство платы. Кабели EPS и PCIe 8-pin имеют разную распиновку. Для модульного блока используйте кабели, совместимость которых с точной моделью подтвердил изготовитель.</p><p>У разных исполнений RTX 4070 питание может различаться. Для версии с 16-контактным гнездом нужен совместимый кабель или предусмотренный изготовителем адаптер со всеми требуемыми подключениями. Наличие одного кабеля PCIe 8-pin само по себе не гарантирует совместимость.</p></details>
+<details><summary>Под нагрузкой падает частота CPU</summary><p>Проверьте охлаждение CPU и обдув VRM, температуры и лимиты мощности. Если на условную нагрузку подано 120 Вт при 1,2 В, ток равен 100 А. При равном распределении на 6 фаз это 16,7 А на фазу, на 12 фаз — 8,3 А. Реальная нагрузка делится между несколькими цепями, а допустимый ток определяется характеристиками силовых элементов и охлаждением.</p></details>
+<details><summary>Когда помогает BIOS Flashback?</summary><p>На некоторых платах отдельный контроллер может обновить прошивку без установленного процессора. Проверьте наличие функции, точную ревизию, имя файла, формат флешки, выделенный порт и схему питания в инструкции производителя. Пока выполняется обновление, питание нельзя прерывать.</p></details>
+<details><summary>Как работают Adaptive Voltage и PBO?</summary><p>При адаптивном управлении напряжение меняется с режимом работы CPU. Слишком сильное его снижение может вызвать ошибки вычислений. На совместимых системах AMD функция Precision Boost Overdrive меняет допустимые пределы автоматики ускорения. Результат зависит от процессора, платы и охлаждения. Для диагностики полезно сравнение со штатным режимом.</p></details>
+</article>
+<article class="col"><h3>Память и периферия</h3>
+<details open><summary>Четыре модуля не запускаются на 6000 МТ/с</summary><p>Четыре DIMM на двухканальной плате дают два модуля на канал. Нагрузка на контроллер возрастает. Для диагностики верните базовые настройки JEDEC, проверьте комплекты из двух модулей в рекомендуемых слотах и список проверенной памяти QVL. Режим XMP или EXPO зависит от всей конфигурации.</p></details>
+<details><summary>DDR5-6000 видна как DDR5-4800</summary><p>Первый старт может пройти на базовых параметрах SPD, например 4800 МТ/с. Профиль XMP либо EXPO хранит дополнительные параметры скорости и задержек. На i5-13600K скорость 6000 МТ/с выше штатной спецификации. После тренировки возможны повторные запуски или переход к базовому режиму.</p></details>
+<details><summary>После установки SSD пропала карта звука</summary><p>Проверьте таблицу совместного использования линий в руководстве. На некоторых платах занятый M.2 отключает соседний PCIe или SATA. Если разрешено, попробуйте другой активный слот ×1 либо длинный ×16. Звуковая карта ×1 по-прежнему использует одну линию.</p></details>
+<details><summary>Видеокарта работает в режиме ×4</summary><p>На учебной плате нижний длинный слот получает от чипсета четыре линии. Верхний имеет прямой канал ×16 к CPU. Проверьте позицию карты и максимальный режим самого GPU. У некоторых моделей количество линий ограничено конструкцией карты.</p></details>
+<details><summary>Вентилятор постоянно шумит</summary><p>Сверьте подключение CPU_FAN и SYS_FAN, источник температуры и режим управления. Для 4-контактного вентилятора обычно выбирают PWM, для 3-контактного — DC, если разъём поддерживает его. Smart Fan меняет обороты по кривой температуры. Fan Stop допустим только для поддерживающих остановку устройств с проверенным запуском и достаточным охлаждением.</p></details>
+</article>
+</div>
+</section>
+<section id="quiz">
+<div class="head"><div class="meta">05 / Самопроверка</div><h2>Проверьте себя</h2><p>Выберите один ответ. После каждого вопроса появится объяснение, а в конце можно будет повторить тест.</p></div>
+<div class="panel">
+<div><div class="eyebrow" id="step"></div><h3 tabindex="-1" id="question"></h3><div id="score"></div></div>
+<div><div id="answers"></div><div id="feedback" aria-live="polite"></div><button hidden id="next">Следующий вопрос →</button></div>
+</div>
+</section>
+<footer>
+<div class="between"><strong>Спецификации для сверки</strong><a class="back" href="#top">Наверх ↑</a></div>
+<p class="muted" style="margin:7px 0 11px">Все упражнения работают без интернета. Ссылки ниже ведут на сайты производителей. Схема иллюстрирует условия задания и не воспроизводит серийную плату.</p>
+<div class="refs">
+<a href="https://www.intel.com/content/www/us/en/products/sku/229719/intel-b760-chipset/specifications.html">Intel B760</a>
+<a href="https://www.intel.com/content/www/us/en/products/sku/230493/intel-core-i513600k-processor-24m-cache-up-to-5-10-ghz/specifications.html">Core i5-13600K</a>
+<a href="https://www.asus.com/motherboards-components/motherboards/all-series/prime-b760-plus/techspec/">Пример разводки ASUS</a>
+<a href="https://www.amd.com/en/products/processors/chipsets/am5.html">Платформа AMD AM5</a>
+<a href="https://www.intel.com/content/dam/www/public/us/en/documents/design-guides/resellers-power-supply-design-guide-changes.pdf">Сигналы ATX</a>
+<a href="https://www.nvidia.com/content/geforce-gtx/GeForce_RTX_4070_QSG_Rev1.pdf">Питание RTX 4070</a>
+<a href="https://www.asus.com/support/faq/1038568/">USB BIOS FlashBack</a>
+</div>
+</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const number=n=>n.toFixed(2).replace(".",",");
+const parts=[
+["Сокет CPU","Сокет процессора","В гнездо LGA1700 устанавливается процессор Intel Core i5-13600K. Внутри CPU находятся контроллер памяти и линии PCIe для видеокарты и первого накопителя.","Сверьте сокет, список поддерживаемых процессоров и версию UEFI. Треугольная метка на процессоре указывает ориентацию при установке.",[159,105,138,150],226,180],
+["Питание VRM","Преобразователь VRM","Силовые ключи, дроссели и конденсаторы преобразуют 12 В с разъёма EPS в напряжения для отдельных цепей CPU. Контроллер регулирует их с учётом нагрузки.","Обозначение 12 + 1 описывает группы фаз. Для оценки нагрева нужны ещё данные о силовых элементах, радиаторах и движении воздуха.",[90,87,61,169],118,165],
+["Память DIMM","Четыре слота DDR5","В учебном комплекте два модуля по 16 ГБ занимают по одному слоту в каждом канале. Память обменивается данными с контроллером процессора напрямую.","Для двух модулей часто рекомендуют A2 и B2. Проверьте порядок по руководству. У DDR4 другое положение ключа и электрические параметры.",[339,39,92,287],384,185],
+["Разъём ATX","Главное питание ATX","Колодка на 24 контакта подаёт на плату основные напряжения, дежурные 5 В и сигналы управления блоком питания. Здесь же проходят PS_ON# и PWR_OK.","Проверьте полный вход штекера и фиксацию защёлки. Подключение питания CPU через EPS проверяется отдельно.",[447,98,36,137],466,167],
+["Разъёмы EPS","Питание процессора","Через EPS идут 12 В на силовые цепи процессора. На схеме рядом расположены основной 8-контактный и дополнительный 4-контактный разъёмы.","Уточните по руководству, какие гнёзда обязательны. Используйте кабель с маркировкой CPU. У похожего кабеля PCIe для видеокарты иная распиновка.",[51,5,85,36],92,23],
+["Вентиляторы","CPU_FAN и SYS_FAN","К первому разъёму подключают вентилятор процессорного кулера. Разъёмы SYS_FAN управляют обдувом корпуса. Обороты измеряются по тахосигналу.","Убедитесь, что режим PWM или DC соответствует вентилятору. Допустимый ток и возможность полной остановки указаны для каждого разъёма отдельно.",[269,5,63,32],300,22],
+["Верхний PCIe","Прямой слот PCIe ×16","Этот длинный слот получает от CPU до 16 линий PCIe 5.0. Видеокарта RTX 4070 использует поколение 4.0, поэтому соединение в примере работает в режиме Gen4 ×16.","Проверьте зазор под кулер видеокарты. Карта может закрыть короткий слот ниже и потребовать отдельного питания от БП.",[90,350,236,36],201,368],
+["M.2 от CPU","Первый накопитель M.2","Гнездо M.2 №1 с ключом M получает четыре линии PCIe 4.0 от процессора. Установленный здесь NVMe SSD на 1 ТБ передаёт данные без участия чипсета.","Уточните длину модуля, ключ и протокол. Например, код 2280 означает ширину 22 мм и длину 80 мм. Поддержка SATA требуется отдельно.",[130,284,190,53],224,310],
+["M.2 от B760","Второй накопитель M.2","Второй SSD на этой схеме получает четыре линии PCIe 4.0 от B760. При чтении в оперативную память он делит канал DMI с сетью, USB и другими устройствами чипсета.","Проверьте ограничения параллельной работы портов. Разъём Key E для беспроводного модуля не подходит для обычного NVMe SSD с ключом M.",[130,424,190,54],224,451],
+["Чипсет","Чипсет Intel B760","Радиатор закрывает контроллер периферии. В этой конфигурации к нему подключены нижние слоты PCIe, второй SSD, SATA, сетевой контроллер и USB.","К процессору ведёт общий канал DMI 4.0 ×4. Несколько быстрых устройств при одновременной передаче в одну сторону могут занять всю полосу.",[344,394,95,107],391,447],
+["Карты PCIe","Слоты расширения","Оба коротких слота имеют по одной линии PCIe 3.0. Нижний длинный разъём принимает карту формата ×16, но на плате к нему подведены только четыре линии Gen4.","Звуковая карта ×1 может работать и в более длинном активном слоте. Согласованная ширина останется ×1. Проверьте также доступность слота после установки GPU.",[89,509,238,37],202,527],
+["Порты SATA","Четыре порта SATA","К SATA подключаются 2,5-дюймовые SSD, жёсткие диски и оптические приводы. SATA 6 Гбит/с даёт до 600 МБ/с после учёта линейного кодирования, до расходов протокола.","Каждому диску нужны шлейф данных к плате и кабель питания от БП. Устройство SATA 6 Гбит/с на порту 3 Гбит/с ограничено скоростью порта.",[447,391,37,106],465,444],
+["Задняя панель","Внешние разъёмы","На этом краю расположены USB, сеть RJ-45, видео и аудио. Набор портов определяется моделью. Видеовыходы самой платы в обычной настольной сборке используют встроенную графику CPU.","Если система собрана с отдельной видеокартой, основной монитор обычно подключают к ней. Сверьте также режимы USB-C по спецификации.",[-9,47,83,268],33,182],
+["Батарейка RTC","Часы реального времени","Литиевая батарейка CR2032 поддерживает часы реального времени при отключении от сети. Код UEFI хранится отдельно в энергонезависимой памяти.","Если дата после отключения питания сбрасывается, проверьте батарейку. Сброс настроек выполняйте только в порядке из руководства платы.",[264,383,59,39],293,402],
+["Память UEFI","Микросхема SPI Flash","В ней хранится прошивка, которая запускает раннюю проверку системы, настраивает оборудование и находит загрузчик. Часть параметров UEFI тоже сохраняется в энергонезависимой памяти.","Обновление должно соответствовать модели и ревизии платы. Возможность прошивки без CPU зависит от наличия отдельного контроллера.",[350,511,79,43],393,533],
+["Колодки корпуса","Передняя панель и звук","Контакты F_PANEL принимают кнопку включения, сброс и светодиоды. Отдельные колодки подключают USB и HD_AUDIO передней панели. Кнопка питания замыкает контакты PWR_SW.","Сверьте распиновку по схеме конкретной платы. У светодиодов есть полярность. Внутренние разъёмы разных версий USB отличаются формой и числами контактов.",[40,565,435,39],371,587]
+];
+
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join("");
+const rect=(x,y,w,h,fill,stroke="none",r=2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}"/>`;
+const dot=(x,y,r,fill,stroke="none",w=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
+const path=(d,stroke,w=1,fill="none")=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
+const label=(x,y,t,size=10,color="#d6e5e3",anchor="middle")=>`<text x="${x}" y="${y}" fill="${color}" font-family="Consolas,monospace" font-weight="700" font-size="${size}" text-anchor="${anchor}">${t}</text>`;
+const metal="url(#metal)",chip="url(#chip)",dark="#071519",gold="#c8aa60",silver="#b8cbcb",pale="#8fa7a7";
+function screw(x,y){
+ return dot(x,y,7,dark,silver,1.3)+dot(x,y,5,"#5b6d74",gold,1.3)+path(`M${x-3} ${y-3}l6 6m-6 0l6-6`,"#c6cfd1",1.3)
+}
+function power(x,y,n,m){
+ return rect(x,y,n*10+6,m*10+6,"#36464b","#748a87")+repeat(n,i=>repeat(m,j=>rect(x+i*10+4,y+j*10+4,8,8,"#061318","#677573",.8)+dot(x+i*10+8,y+j*10+8,1.4,gold)))
+}
+function ic(x,y,w=29,h=27){
+ return repeat(Math.floor(w/4),i=>rect(x+2+i*4,y-3,2,h+6,pale))+repeat(Math.floor(h/4),j=>rect(x-3,y+2+j*4,w+6,2,pale))+rect(x,y,w,h,"#0a161c","#728285")+dot(x+4,y+4,1.4,pale)
+}
+function edge(x,y,w,h){
+ return rect(x,y,w,h,metal,"#d4e5e5",2)+rect(x+3,y+3,w-7,h-6,"#617781")+rect(x+3,y+4,w-8,h-12,"#344953")+path(`M${x+8} ${y+4}v${h-12}`,silver,1.5)
+}
+function dimm(n){
+ const x=344+22*n,body=n%2?"#bccfcb":"#52656c";
+ return rect(x,51,15,259,body,silver)+rect(x+4,55,7,251,dark)+rect(x+6,56,3,249,"url(#pins)")+rect(x+1,174,13,6,body)+rect(x-1,45,17,14,body,dark)+rect(x-1,301,17,14,body,dark)+label(x+7,337,["A1","A2","B1","B2"][n],10,silver)
+}
+function m2(y,num){
+ return rect(135,y,178,43,"#1f393e","#779999",3)+rect(137,y+2,170,39,"url(#fins)")+
+ rect(295,y+1,18,41,"#0a181d","#788d8f")+rect(293,y+3,4,36,"url(#pins)")+
+ screw(144,y+22)+path(`M154 ${y+7}h125M154 ${y+36}h125`,"#b7d0cd",.9)+label(179,y+25,"M.2_"+num,10)+label(269,y+25,"×4",11)
+}
+function slot(y,wide,shield){
+ const width=wide?211:55,face=shield?metal:"#45565b";
+ return rect(95,y,width,19,face,"#a4b9b9")+rect(98,y+4,width-6,11,dark)+rect(100,y+7,width-11,5,"url(#gold)")+
+ rect(122,y+2,5,15,face)+(wide?rect(305,y-3,15,25,face,pale)+rect(310,y+2,7,15,dark):"")
+}
+function header(x,y,n,text,c="#34525b"){
+ return label(text==="F_PANEL"?418:x+n*4,y-5,text,9)+rect(x-3,y,n*8+5,18,c,silver)+repeat(n,i=>repeat(2,j=>dot(x+2+8*i,y+5+8*j,2.1,dark)+dot(x+2+8*i,y+5+8*j,1.3,gold)))
+}
+function cap(x,y){
+ return dot(x,y,7,"#0a1820","#546a70",2)+dot(x,y,5.5,metal)+path(`M${x-4} ${y+1}h8`,"#60767a",1)
+}
+function renderBoard(){
+ let bg=repeat(9,i=>screw([16,313,470][i%3],[19,346,586][Math.floor(i/3)]));
+ bg+=repeat(8,i=>path(`M277 ${119+i*10}h${35-i}l23 23h21`,"#59776c",1.7));
+ bg+=repeat(9,i=>path(`M${179+6*i} 231v40l-61 61v27`,"#7f7850",1.1));
+ bg+=repeat(7,i=>path(`M${244+6*i} 219v46l90 90v30l36 36`,"#807b58",1.2));
+ bg+=repeat(7,i=>path(`M363 ${467+i*4}l-53 53h-80`,"#708477",1));
+ for(const [x,y,n] of [[45,352,6],[233,16,5],[320,402,3],[440,290,5],[338,555,4],[84,544,10],[323,250,5],[55,489,6]]){
+   bg+=repeat(n,i=>rect(x+5*i,y,3,8,pale)+rect(x+5*i,y+2,3,4,gold));
+ }
+ $("details").innerHTML=bg;
+ let out="";
+ out+=repeat(3,i=>edge(-6,53+i*43,54,38))+edge(-6,183,68,51)+edge(-6,239,57,38)+edge(-6,282,62,27);
+ out+=repeat(5,i=>path(`M-5 ${62+43*i}h13v9h-13`,"#78b3bd",2))+label(29,226,"LAN",11);
+ out+=power(56,10,4,2)+power(108,10,2,2)+label(92,52,"EPS 8 + 4");
+ out+=power(452,103,2,12)+label(465,244,"ATX");
+ out+=repeat(2,i=>rect(271+i*33,9,28,15,dark,pale)+repeat(4,j=>rect(274+i*33+j*6,11,3,9,gold)));
+ out+=rect(96,93,35,153,chip,"#89a5ac")+rect(98,97,31,144,"url(#fins)")+
+ rect(133,46,163,26,chip,"#849fa7")+rect(137,51,155,15,"url(#fins)");
+ out+=repeat(7,i=>rect(134,94+i*22,16,18,"#667984","#acbfc2")+rect(137,97+i*22,10,12,"#455963"));
+ out+=repeat(6,i=>rect(152+i*24,76,19,15,"#5d747d","#9fadb3")+rect(155+i*24,79,13,9,"#435362"));
+ out+=repeat(9,i=>cap(83,100+i*18))+repeat(7,i=>cap(150+i*23,100));
+ out+=rect(164,112,126,136,metal,"#d0dede",6)+rect(171,118,108,124,"#273c44","#62747b",4)+rect(183,125,85,110,"url(#pins)",gold)+rect(201,150,49,59,"#152931","#6b8181");
+ out+=path("M285 120v120h-13m13 0l12 15h-31","#dce4e2",4)+path("M174 122l9 0-9 9Z",gold,1,gold);
+ out+=screw(171,119)+screw(282,119)+screw(171,242)+screw(282,242)+label(227,272,"LGA 1700",14,"#dce4db");
+ out+=repeat(4,dimm)+label(385,28,"DDR5 DIMM",12);
+ out+=m2(289,1)+m2(430,2);
+ out+=slot(358,true,true)+slot(395,false)+slot(479,false)+slot(518,true,false);
+ out+=label(194,408,"PCIe ×1",12)+label(194,493,"PCIe ×1",12)+label(229,556,"PCIe ×16  /  ×4",11);
+ out+=rect(349,402,85,91,chip,"#6b9299",3)+rect(356,406,72,81,"url(#fins)")+
+ path("M350 468l68-66h15v18l-73 73h-10Z","#364c52",1,"#112832")+label(390,483,"B 7 6 0",11);
+ out+=repeat(4,i=>rect(450,396+24*i,32,21,"#2f4249","#72868a")+rect(453,399+24*i,26,14,dark)+path(`M458 ${409+24*i}h16v-6`,gold,2.1));
+ out+=dot(267,401,21,"#1e2b30",pale,2)+dot(267,401,18,metal)+dot(267,401,15,metal,"#abc0c3")+label(267,406,"+",15,"#394a50");
+ out+=ic(357,520,28,24)+label(423,538,"SPI",10)+ic(38,399,35,34)+ic(36,483,29,25)+ic(341,356,28,22)+ic(405,359,23,20);
+ out+=repeat(4,i=>cap(21,434+i*18))+repeat(3,i=>cap(65,527+16*i));
+ out+=header(47,578,5,"AUDIO")+header(131,578,5,"USB 2")+header(192,578,5,"USB 2")+
+ header(254,578,10,"USB 3","#264d87")+header(362,578,10,"F_PANEL");
+ $("components").innerHTML=out;
+ const extras={1:[[132,41,171,56]],10:[[90,390,67,28],[90,475,67,28]],13:[[245,380,43,43]]};
+ $("hotspots").innerHTML=parts.map(([name,title,content,hint,area,x,y],i)=>{
+    const zones=[area,...(extras[i]||[])].map(([a,b,w,h])=>`<rect class="area" x="${a}" y="${b}" width="${w}" height="${h}" rx="7"/>`).join("");
+    return `<g class="part" role="button" tabindex="0" aria-label="${pad(i+1)}. ${title}" aria-pressed="false" data-i="${i}"><title>${title}</title>${zones}<circle cx="${x}" cy="${y}" r="17" class="marker"/>${label(x,y+5,pad(i+1),15,"#08282b")}</g>`;
+ }).join("");
+}
+renderBoard();
+const zones=[...document.querySelectorAll(".part")];
+let selected=0;
+function selectPart(i){
+ selected=(i+parts.length)%parts.length;
+ const [,title,body,note]=parts[selected];
+ $("partIndex").textContent=`Узел ${pad(selected+1)} / ${parts.length}`;
+ $("partTitle").textContent=title;
+ $("partText").textContent=body;
+ $("consider").innerHTML="<b>При сборке</b>"+note;
+ zones.forEach((g,k)=>{
+   g.setAttribute("aria-pressed",k===selected);
+   $("toc").children[k].setAttribute("aria-pressed",k===selected);
+ });
+ $("go").selectedIndex=selected;
+}
+parts.forEach(([name,title],i)=>{
+ const btn=document.createElement("button");
+ btn.innerHTML=`<span>${pad(i+1)}</span>${name}`;
+ btn.onclick=()=>selectPart(i);
+ $("toc").append(btn);
+ $("go").add(new Option(pad(i+1)+" · "+title,i));
+ zones[i].addEventListener("click",()=>selectPart(i));
+ zones[i].addEventListener("keydown",ev=>{
+   if(["Enter"," "].includes(ev.key)){ev.preventDefault();selectPart(i)}
+   if(ev.key==="ArrowLeft"||ev.key==="ArrowRight"){
+     ev.preventDefault();selectPart(i+(ev.key==="ArrowRight"?1:-1));zones[selected].focus();
+   }
+ });
+});
+$("go").onchange=ev=>selectPart(ev.target.selectedIndex);
+$("prev").onclick=()=>selectPart(selected-1);
+$("forward").onclick=()=>selectPart(selected+1);
+selectPart(0);
+function result(id,head,body,alert=false){
+ const box=$(id);box.classList.toggle("alert",alert);box.innerHTML="<strong>"+head+"</strong><p>"+body+"</p>";
+}
+function link(){
+ const [length,generation]=[[16,4],[1,3],[4,4]][$("card").selectedIndex];
+ const [physical,electrical,gen]=[[16,16,5],[16,4,4],[1,1,3]][$("slot").selectedIndex];
+ if(length>physical){
+   result("linkResult","Карта длиннее слота","Кромочный разъём карты ×"+length+" не поместится в закрытый слот ×"+physical+". Выберите один из длинных разъёмов.",true);return;
+ }
+ const lanes=Math.min(electrical,length), speed=Math.min(generation,gen);
+ const bandwidth=(8*2**(speed-3))*128/130/8*lanes;
+ const route=$("slot").selectedIndex===0?"Данные идут напрямую к CPU.":"Связь с CPU проходит через B760 и общий канал DMI.";
+ const limit=lanes<length?" Число линий ограничено разводкой слота.":length<electrical?" Ширину ограничивает сама карта.":" Доступны все линии карты.";
+ result("linkResult",`Gen${speed} ×${lanes} · до ${number(bandwidth)} ГБ/с`,route+limit+" Расчёт дан для одного направления на участке от карты до её контроллера.",lanes<length);
+}
+function traffic(){
+ const sum=[...document.querySelectorAll("#loads input:checked")].reduce((n,c)=>n+Number(c.value),0);
+ const max=16*4*128/130/8;
+ $("loadTotal").textContent=number(sum)+" ГБ/с";
+ $("loadBar").style.width=Math.min(100,sum/max*100)+"%";
+ $("loadBar").classList.toggle("over",sum>max);
+ $("loadNote").textContent=sum>max?`Суммарный запрос превышает расчётную полосу на ${number(sum-max)} ГБ/с. Всем устройствам одновременно такой скорости не хватит.`:`До расчётной границы остаётся ${number(max-sum)} ГБ/с. Реальный запас будет меньше из-за служебного трафика.`;
+}
+$("card").onchange=$("slot").onchange=link;
+$("loads").onchange=traffic;
+traffic();link();
+const kits=[
+ ["A · 181 + 200 + 50 = 431 Вт","ATX с B760 подходит по слотам. У первого SSD есть собственные линии CPU, у второго — свободный M.2 Key M от чипсета. Звуковую карту можно подключить к ×1 или нижнему ×16 с разводкой ×4. До покупки сверьте обязательные EPS и питание конкретной RTX 4070 с кабелями блока на 650 Вт."],
+ ["B · 142 + 200 + 50 = 392 Вт","microATX с B650 помещается в корпус. У этой учебной модели один M.2 Key M, а разъём Key E рассчитан на беспроводной модуль. Второй стандартный NVMe с ключом M штатно подключить некуда. Это ограничение конкретной платы из задания."],
+ ["C · 65 + 115 + 50 = 230 Вт","ATX с H610 проходит по габаритам и оценке мощности. На этой плате доступен один M.2. Если использовать подходящий адаптер NVMe с интерфейсом ×1 в единственном свободном коротком слоте, отдельной звуковой карте места уже не останется."]
+];
+const kitButtons=[...$("kits").children];
+function kit(i){
+ kitButtons.forEach((b,k)=>b.setAttribute("aria-pressed",i===k));
+ result("kitResult",kits[i][0],kits[i][1],i!==0);
+}
+kitButtons.forEach((b,i)=>b.onclick=()=>kit(i));
+kit(0);
+const questions=[
+ ["Какой разъём выбрать для видеокарты ×16 на этой схеме?",["Нижний длинный","Верхний длинный","Любой короткий"],1,"Верхний слот соединён с процессором шестнадцатью линиями. К нижнему подведены четыре линии чипсета."],
+ ["Звуковая карта ×1 стоит в длинном слоте с разводкой ×4. Какая будет ширина?",["×1","×4","×16"],0,"Число задействованных линий ограничено возможностями карты. Длина слота не расширяет её интерфейс."],
+ ["Какое устройство в наборе A передаёт данные в обход DMI?",["Сетевой контроллер","Второй NVMe от B760","Первый NVMe от CPU"],2,"Первый накопитель подключён к четырём прямым линиям процессора. Остальные перечисленные устройства делят канал чипсета."],
+ ["Подойдёт ли обычный SSD M.2 Key M для свободного Key E?",["Да, если длина 80 мм","Нет, у разъёмов разные ключи","Да, после включения XMP"],1,"Длина модуля не меняет его ключ. Слот Key E в наборе B рассчитан на беспроводной адаптер."],
+ ["Что подтверждает PWR_OK?",["Стабильность основных выходов блока питания","Успешное завершение POST","Наличие операционной системы"],0,"Это сигнал блока питания. Для успешного POST и загрузки компьютеру потребуется выполнить ещё несколько этапов."],
+ ["Вместо двух модулей установили четыре и профиль памяти перестал работать. Что проверить сначала?",["Повысить напряжение наугад","Сменить разъём видеокарты","Проверить запуск с базовыми настройками памяти"],2,"Дополнительные модули повышают нагрузку на контроллер. Сначала полезно проверить базовый режим JEDEC и рекомендуемое размещение модулей."],
+ ["Почему оценки 431 Вт при блоке на 650 Вт недостаточно для выбора?",["У всех БП на 650 Вт одинаковые кабели","Нужно проверить разъёмы, возможности БП и требования GPU","Ватты показывают ширину PCIe"],1,"Расчёт мощности не проверяет наличие обязательных EPS и совместимых кабелей видеокарты, а также пиковые нагрузки."],
+ ["Можно ли подключить DDR4 к слотам DDR5 на схеме?",["Нет, отличаются ключ и электрический интерфейс","Да, если совпадает объём","Да, после обновления UEFI"],0,"Контроллер некоторых CPU поддерживает обе технологии. Разъёмы и разводка конкретной платы при этом рассчитаны на определённый тип памяти."]
+];
+let step=0,score=0,locked=false;
+function refreshScore(){ $("score").textContent=`Верных ответов · ${score} из ${questions.length}`; }
+function ask(focus=false){
+ locked=false;
+ $("feedback").textContent="";$("next").hidden=true;
+ $("answers").replaceChildren();
+ refreshScore();
+ if(step===questions.length){
+    $("step").textContent="Тест завершён";
+    $("question").textContent=score===questions.length?"Все ответы верны":"Результат теста";
+    $("feedback").textContent=score===questions.length?"Теперь вы можете объяснить выбор слотов в наборе A.":"Повторите разделы с разбором сборки и попробуйте ещё раз.";
+    $("next").textContent="Пройти ещё раз";$("next").hidden=false;
+ }else{
+    const [q,options,correct,explanation]=questions[step];
+    $("step").textContent=`Вопрос ${step+1} / ${questions.length}`;
+    $("question").textContent=q;
+    options.forEach((opt,i)=>{
+       const btn=document.createElement("button");
+       btn.className="answer";btn.textContent=opt;
+       btn.onclick=()=>{
+         if(locked)return;
+         locked=true;score+=Number(i===correct);
+         [...$("answers").children].forEach((el,k)=>{el.disabled=true;if(k===correct)el.classList.add("correct");else if(k===i)el.classList.add("wrong")});
+         $("feedback").textContent=(i===correct?"Верно. ":"Правильный ответ — «"+options[correct]+"». ")+explanation;
+         refreshScore();$("next").hidden=false;
+         $("next").textContent=step===questions.length-1?"Показать результат →":"Следующий вопрос →";
+         $("next").focus({preventScroll:true});
+       };
+       $("answers").append(btn);
+    });
+ }
+ if(focus)$("question").focus();
+}
+$("next").onclick=()=>{if(step===questions.length){step=0;score=0}else if(locked){step++}ask(true)};
+ask();
+</script>
+</body>
+</html>
